@@ -1,0 +1,33 @@
+# Binários
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+tmp/
+main
+
+# Test binary
+*.test
+
+# Output do go coverage
+*.out
+
+# Air
+tmp/
+build-errors.log
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Variáveis de ambiente
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
