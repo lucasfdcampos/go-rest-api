@@ -6,6 +6,7 @@ import (
 	"github.com/lucas/go-rest-api/internal/domain"
 	"github.com/lucas/go-rest-api/internal/logger"
 	"github.com/sirupsen/logrus"
+	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 )
 
@@ -45,18 +46,29 @@ func Seed(db *gorm.DB) error {
 	logger.Info("📝 Populando dados iniciais...", nil)
 
 	// Criar usuários de exemplo (senha será hasheada na implementação real)
+	// Hash das senhas com bcrypt
+	hashedPassword1, err := bcrypt.GenerateFromPassword([]byte("temp123"), bcrypt.DefaultCost)
+	if err != nil {
+		return fmt.Errorf("erro ao hashear senha: %w", err)
+	}
+
+	hashedPassword2, err := bcrypt.GenerateFromPassword([]byte("temp123"), bcrypt.DefaultCost)
+	if err != nil {
+		return fmt.Errorf("erro ao hashear senha: %w", err)
+	}
+
 	users := []domain.User{
 		{
 			Email:    "admin@example.com",
 			Username: "admin",
-			Password: "temp123", // TODO: hashear com bcrypt
+			Password: string(hashedPassword1),
 			FullName: "Administrador",
 			IsActive: true,
 		},
 		{
 			Email:    "player@example.com",
 			Username: "player1",
-			Password: "temp123",
+			Password: string(hashedPassword2),
 			FullName: "Jogador Um",
 			IsActive: true,
 		},
