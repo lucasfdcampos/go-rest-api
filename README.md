@@ -452,9 +452,9 @@ go-rest-api/
 
 - [x] ~~Etapa 1: Setup inicial + Gin + Air~~
 - [x] ~~Etapa 2: Docker Compose com PostgreSQL~~
-- [ ] Etapa 3: Configuração com Viper + Health Check avançado
-- [ ] Etapa 4: Database layer com GORM + resiliência
-- [ ] Etapa 5: Domain entities
-- [ ] Etapa 6: Repository pattern
-- [ ] Etapa 7: Service layer com JWT
-- [ ] Etapa 8: Handlers e middleware + concorrência
+- [x] Etapa 3: Configuração com Viper + Health Check avançado
+- [x] Etapa 4: Database layer com GORM + resiliência
+- [x] Etapa 5: Domain entities
+- [x] Etapa 6: Repository pattern
+- [x] Etapa 7: Service layer com JWT
+- [x] Etapa 8: Handlers e middleware + concorrência
