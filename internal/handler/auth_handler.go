@@ -34,8 +34,7 @@ func (h *AuthHandler) Register(c *gin.Context) {
 		return
 	}
 
-	_, err := h.authService.Register(c.Request.Context(), req)
-	if err != nil {
+	if err := h.authService.Register(c.Request.Context(), req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}

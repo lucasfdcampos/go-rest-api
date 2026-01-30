@@ -27,21 +27,21 @@ func NewAuthService(userRepo repository.UserRepository, cfg *config.Config) *Aut
 }
 
 // Register registra um novo usuário
-func (s *AuthService) Register(ctx context.Context, req dto.RegisterRequest) (*dto.AuthResponse, error) {
+func (s *AuthService) Register(ctx context.Context, req dto.RegisterRequest) error {
 	// Verificar se email já existe
 	if _, err := s.userRepo.FindByEmail(ctx, req.Email); err == nil {
-		return nil, fmt.Errorf("email já está em uso")
+		return fmt.Errorf("email já está em uso")
 	}
 
 	// Verificar se username já existe
 	if _, err := s.userRepo.FindByUsername(ctx, req.Username); err == nil {
-		return nil, fmt.Errorf("username já está em uso")
+		return fmt.Errorf("username já está em uso")
 	}
 
 	// Hash da senha
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(req.Password), bcrypt.DefaultCost)
 	if err != nil {
-		return nil, fmt.Errorf("erro ao processar senha: %w", err)
+		return fmt.Errorf("erro ao processar senha: %w", err)
 	}
 
 	// Criar usuário
@@ -54,30 +54,10 @@ func (s *AuthService) Register(ctx context.Context, req dto.RegisterRequest) (*d
 	}
 
 	if err := s.userRepo.Create(ctx, user); err != nil {
-		return nil, fmt.Errorf("erro ao criar usuário: %w", err)
+		return fmt.Errorf("erro ao criar usuário: %w", err)
 	}
 
-	// Gerar token JWT
-	token, err := jwt.GenerateToken(
-		user.ID,
-		user.Username,
-		user.Email,
-		s.cfg.JWT.Secret,
-		s.cfg.JWT.Expiration,
-	)
-	if err != nil {
-		return nil, fmt.Errorf("erro ao gerar token: %w", err)
-	}
-
-	return &dto.AuthResponse{
-		Token: token,
-		User: dto.UserSummary{
-			ID:       user.ID.String(),
-			Username: user.Username,
-			Email:    user.Email,
-			FullName: user.FullName,
-		},
-	}, nil
+	return nil
 }
 
 // Login autentica um usuário
