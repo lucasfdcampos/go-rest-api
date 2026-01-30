@@ -34,16 +34,17 @@ func SetupRoutes(router *gin.Engine, handlers *handler.Handlers, services *servi
 	// API v1
 	v1 := router.Group("/api/v1")
 	{
-		// Única rota pública: registro
-		v1.POST("/auth/register", handlers.Auth.Register)
+		// Rotas públicas de autenticação
+		auth := v1.Group("/auth")
+		{
+			auth.POST("/register", handlers.Auth.Register)
+			auth.POST("/login", handlers.Auth.Login)
+		}
 
 		// Rotas protegidas (requer autenticação)
 		protected := v1.Group("")
 		protected.Use(middleware.AuthMiddleware(services.Auth))
 		{
-			// Autenticação
-			protected.POST("/auth/login", handlers.Auth.Login)
-
 			// Personagens
 			protected.GET("/characters", handlers.Character.List)
 			protected.GET("/characters/:id", handlers.Character.GetByID)
